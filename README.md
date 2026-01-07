@@ -1,11 +1,32 @@
 # API-EXPRMS
 
-Meta Threads API quickstart in Python.
+API experimentation platform with backend (Python) and frontend (React/Next.js) support.
 
-## What this repo does
+Currently features a Meta Threads API module with CLI tools.
+
+## Project Structure
+```
+API-EXPRMS/
+├── backend/                    # Python backend code
+│   ├── threads/               # Threads API module
+│   │   ├── client.py          # API client methods
+│   │   └── cli.py             # CLI command handlers
+│   ├── shared/                # Shared utilities
+│   │   ├── config.py          # Configuration & env handling
+│   │   └── storage.py         # Local storage utilities
+│   └── main.py                # CLI entry point
+├── frontend/                  # React/Next.js frontend (future)
+├── tests/                     # Test suite
+└── README.md
+```
+
+## Threads API Module
+
+### What it does
 - Fetch the app-scoped Threads profile for the access token user.
 - Publish a basic text post (create container -> publish).
 - Check container status.
+- Save and manage posts locally.
 
 ## Prereqs from the Threads docs
 - Create a Meta app with the Threads use case.
@@ -41,62 +62,66 @@ Fill in:
 - (optional) `THREADS_USER_ID` (the script can fetch it via /me)
 
 ## Run examples
+
+### Threads CLI
+
 Fetch profile:
 
 ```bash
-python threads_demo.py profile
+python -m backend.main profile
 ```
 
 Publish a text post:
 
 ```bash
-python threads_demo.py post --text "Hello from the Threads API"
+python -m backend.main post --text "Hello from the Threads API"
 ```
 
 Check container status:
 
 ```bash
-python threads_demo.py status --container-id <CONTAINER_ID>
+python -m backend.main status --container-id <CONTAINER_ID>
 ```
 
-## Local saves
+### Local Saves
+
 You can save posts locally to `saved_posts.json` for later tinkering.
 
 Save by media id (fetches metadata):
 
 ```bash
-python threads_demo.py save --id <MEDIA_ID> --note "cool UI idea" --group inspiration
+python -m backend.main save --id <MEDIA_ID> --note "cool UI idea" --group inspiration
 ```
 
 Save by URL only (stores the URL as-is):
 
 ```bash
-python threads_demo.py save --url "https://www.threads.net/@user/post/xyz"
+python -m backend.main save --url "https://www.threads.net/@user/post/xyz"
 ```
 
 List saved posts:
 
 ```bash
-python threads_demo.py list-saves
+python -m backend.main list-saves
 ```
 
 Filter saved posts:
 
 ```bash
-python threads_demo.py list-saves --group inspiration
-python threads_demo.py list-saves --query "auth flow"
+python -m backend.main list-saves --group inspiration
+python -m backend.main list-saves --query "auth flow"
 ```
 
 Set or change a group:
 
 ```bash
-python threads_demo.py set-group --id <MEDIA_ID> --group tutorials
+python -m backend.main set-group --id <MEDIA_ID> --group tutorials
 ```
 
 List groups:
 
 ```bash
-python threads_demo.py list-groups
+python -m backend.main list-groups
 ```
 
 ## API endpoints used
