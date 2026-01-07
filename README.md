@@ -59,6 +59,46 @@ Check container status:
 python threads_demo.py status --container-id <CONTAINER_ID>
 ```
 
+## Local saves
+You can save posts locally to `saved_posts.json` for later tinkering.
+
+Save by media id (fetches metadata):
+
+```bash
+python threads_demo.py save --id <MEDIA_ID> --note "cool UI idea" --group inspiration
+```
+
+Save by URL only (stores the URL as-is):
+
+```bash
+python threads_demo.py save --url "https://www.threads.net/@user/post/xyz"
+```
+
+List saved posts:
+
+```bash
+python threads_demo.py list-saves
+```
+
+Filter saved posts:
+
+```bash
+python threads_demo.py list-saves --group inspiration
+python threads_demo.py list-saves --query "auth flow"
+```
+
+Set or change a group:
+
+```bash
+python threads_demo.py set-group --id <MEDIA_ID> --group tutorials
+```
+
+List groups:
+
+```bash
+python threads_demo.py list-groups
+```
+
 ## API endpoints used
 Base URL can be `https://graph.threads.net/v1.0` or `https://graph.threads.com/v1.0`.
 
@@ -66,6 +106,7 @@ Base URL can be `https://graph.threads.net/v1.0` or `https://graph.threads.com/v
 - `POST /{threads-user-id}/threads` (create media container)
 - `POST /{threads-user-id}/threads_publish` (publish container)
 - `GET /{threads-container-id}?fields=status,error_message` (status)
+- `GET /{threads-media-id}?fields=...` (fetch post metadata)
 
 ## References
 - https://developers.facebook.com/docs/threads/
